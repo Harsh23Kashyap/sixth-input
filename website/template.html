@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f5f4ee" />
+    <meta
+      name="description"
+      content="A native execution study of Clover's five-input equivalence check, with bounded counterexample search, actual receipts and an interactive test bench."
+    />
+    <meta
+      property="og:title"
+      content="The sixth input · An execution-equivalence workbench"
+    />
+    <meta
+      property="og:description"
+      content="Inspect the five tests, the extra input, and the outputs that actually ran. A bounded study inspired by Clover."
+    />
+    <title>The sixth input · An execution-equivalence workbench</title>
+    <link rel="icon" href="favicon.svg" />
+    <link
+      rel="preload"
+      as="font"
+      href="fonts/chivo/chivo-normal-100-900-latin.woff2"
+      type="font/woff2"
+      crossorigin
+    />
+    <style id="ui-page-styles">
+      @@STYLES@@;
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#workbench">Skip to the saved workbench</a>
+    <div id="ui-content">
+      <div class="wrap">
+        <header class="mast">
+          <a class="brand" href="#top" aria-label="The sixth input home"
+            ><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M3 7h26M3 25h26" stroke="currentColor" fill="none" />
+              <circle
+                cx="7"
+                cy="16"
+                r="2.5"
+                fill="none"
+                stroke="currentColor"
+              />
+              <circle
+                cx="16"
+                cy="16"
+                r="2.5"
+                fill="none"
+                stroke="currentColor"
+              />
+              <circle cx="25" cy="16" r="3" fill="#97393d" /></svg
+            >The sixth input</a
+          >
+          <nav aria-label="Main">
+            <a href="#workbench">Workbench</a><a href="#try-it">Try a change</a
+            ><a href="#scope">Study &amp; source</a>
+          </nav>
+        </header>
+        <main>
+          <section class="hero" id="top" aria-labelledby="hero-title">
+            <div class="hero-copy">
+              <h1 id="hero-title">
+                Five tests.<br />
+                One more<br />
+                question.
+              </h1>
+              <p>
+                Two programs can agree on every supplied input and still differ.
+                I added bounded input search to Clover’s execution check, then
+                inspected what actually ran.
+              </p>
+              <div class="hero-actions">
+                <a class="primary" href="#workbench"
+                  >Open the workbench <span aria-hidden="true">↗</span></a
+                ><a href="#results">See the comparison</a>
+              </div>
+              <p class="hero-origin">
+                An independent component study inspired by Sun, Sheng, Padon
+                &amp; Barrett’s
+                <a href="https://arxiv.org/abs/2310.17807v4">Clover</a>.
+              </p>
+            </div>
+            <figure class="hero-figure" aria-labelledby="hero-figure-title">
+              <div class="figure-heading">
+                <span id="hero-figure-title"
+                  >Absolute value / authored singleton change</span
+                ><span class="mono">Saved run</span>
+              </div>
+              <ol class="hole-strip" aria-label="Five original inputs">
+                @@HERO_INPUTS@@
+              </ol>
+              <p class="test-strip-note">All five output pairs match</p>
+              <div class="sixth-board">
+                <i class="hero-marker" aria-hidden="true"></i>
+                <div class="sixth-head">
+                  <span class="small">One extra input</span
+                  ><strong class="mono">x = @@HERO_X@@</strong>
+                </div>
+                <svg class="splitter" viewBox="0 0 320 80" aria-hidden="true">
+                  <path
+                    d="M160 0V34H60V76M160 34H260V76"
+                    fill="none"
+                    stroke="#969e9f"
+                  />
+                  <circle
+                    class="probe-left"
+                    cx="160"
+                    cy="0"
+                    r="4"
+                    fill="#ffb8b1"
+                  />
+                  <circle
+                    class="probe-right"
+                    cx="160"
+                    cy="0"
+                    r="4"
+                    fill="#ffb8b1"
+                  />
+                </svg>
+                <div class="return-pair">
+                  <div>
+                    <span>Reference returns</span><strong>@@HERO_REF@@</strong>
+                  </div>
+                  <div>
+                    <span>Candidate returns</span
+                    ><strong class="changed">@@HERO_CAND@@</strong>
+                  </div>
+                </div>
+                <p class="different-line">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M5 8h14M5 16h14M15 3 9 21"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      fill="none"
+                    /></svg
+                  >A native-confirmed difference
+                </p>
+                <button id="hero-replay" type="button" class="diagram-replay">
+                  Replay diagram
+                </button>
+              </div>
+              <figcaption>
+                This authored change deliberately avoids the five original
+                inputs. The extra input is a saved solver result, not a live
+                compiler call.
+              </figcaption>
+            </figure>
+          </section>
+          <section class="section" id="results" aria-labelledby="results-title">
+            <div class="section-top">
+              <div>
+                <p class="index-label">01 / The frozen comparison</p>
+                <h2 id="results-title">
+                  A stronger test,<br />
+                  within a small world.
+                </h2>
+              </div>
+              <p>
+                Seventeen scalar programs. Twelve related families. The same
+                visible change, the same bounds, and at most three extra native
+                input comparisons for each method.
+              </p>
+            </div>
+            <div class="result-layout">
+              <div class="result-callout">
+                <strong>+@@GAIN@@<span> pp</span></strong>
+                <p>
+                  Equal-family catch-rate gain over the strongest fixed primary
+                  control.
+                </p>
+                <p class="small">
+                  95% paired interval: +@@LOW@@ to +@@HIGH@@ points
+                </p>
+                <p class="positive-note">The frozen 10-point target was met</p>
+                <p class="small">
+                  On 68 authored rare-input changes. This is not an estimate of
+                  real LLM error rates or full Clover acceptance.
+                </p>
+              </div>
+              <figure>
+                <ol class="bar-chart" id="main-bars">
+                  @@PRIMARY_BARS@@
+                </ol>
+                <figcaption class="chart-note">
+                  Equal-family rates; aliases share family weight. The
+                  five-input stress baseline is zero by construction. All 34
+                  constructed equivalent cases retained matching outputs.
+                </figcaption>
+              </figure>
+            </div>
+            <p id="overview-loading" class="loading" role="status">
+              Loading detailed saved evidence…
+            </p>
+            <div id="overview-error" class="error" role="alert" hidden>
+              <p>
+                The detailed evidence could not load. The comparison above
+                remains the published frozen result.
+              </p>
+              <button id="retry-overview" type="button">Retry evidence</button
+              ><a href="data/overview.json">Open overview JSON</a>
+            </div>
+            <details>
+              <summary>Exact values, family rates and costs</summary>
+              <div
+                class="table-scroll"
+                tabindex="0"
+                role="region"
+                aria-label="Exact primary comparison"
+              >
+                <table id="method-table">
+                  <caption>
+                    Saved primary and prespecified seed-sensitivity results
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Method</th>
+                      <th scope="col">Stress cases</th>
+                      <th scope="col">Family rate</th>
+                      <th scope="col">Logical native calls</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <p class="small">
+                Calls charge both programs and all five initial inputs. Actual
+                execution memoized shared requests: @@NATIVE_COUNT@@ unique
+                method invocations, including four validation-only requests.
+                These counts do not imply independent latency measurements.
+              </p>
+              <div
+                class="table-scroll"
+                tabindex="0"
+                role="region"
+                aria-label="Family comparison matrix"
+              >
+                <table id="family-table" class="family-table">
+                  <caption>
+                    Equal-family stress catch rates by method
+                  </caption>
+                </table>
+              </div>
+              <p class="small">
+                Wide tables scroll horizontally. Each family is one bootstrap
+                unit; swap and triple variants do not become independent
+                observations.
+              </p>
+            </details>
+          </section>
+          <section
+            class="section"
+            id="workbench"
+            aria-labelledby="bench-title"
+            tabindex="-1"
+          >
+            <div class="section-top">
+              <div>
+                <p class="index-label">02 / Follow a recorded input</p>
+                <h2 id="bench-title">
+                  From a matching test<br />
+                  to a different return.
+                </h2>
+              </div>
+              <p>
+                Choose a method and an authored case. Inspect the actual inputs,
+                paired outputs and request receipts from the frozen native run.
+              </p>
+            </div>
+            <fieldset class="policy-rail">
+              <legend>Extra-input method</legend>
+              @@POLICY_RADIOS@@
+            </fieldset>
+            <p class="small" id="policy-description">
+              cvc5 searches the same bounded guard visible to the model-aware
+              controls.
+            </p>
+            <div id="case-loading" class="loading" role="status">
+              The saved case set loads when you reach this workbench.
+            </div>
+            <div id="case-error" class="error" role="alert" hidden>
+              <p>
+                The saved case set could not load. The overview and the authored
+                exercise below still work.
+              </p>
+              <button id="retry-cases" type="button">Retry cases</button
+              ><a href="data/cases.json">Open case JSON</a>
+            </div>
+            <div id="bench-body" class="bench-layout" hidden>
+              <div role="group" aria-label="Saved case selection">
+                <div class="queue-controls">
+                  <label class="field"
+                    >Family<select id="family-filter">
+                      <option value="all">All families</option>
+                    </select></label
+                  ><label class="field"
+                    >Case set<select id="cohort-filter">
+                      <option value="stress">Rare-input changes</option>
+                      <option value="all">All authored cases</option>
+                      <option value="equivalent">Equivalent controls</option>
+                      <option value="ordinary">Original-input changes</option>
+                    </select></label
+                  ><label class="field search-field"
+                    >Search cases<input
+                      id="case-search"
+                      type="search"
+                      placeholder="Name or change"
+                      autocomplete="off"
+                  /></label>
+                </div>
+                <p class="queue-count" id="queue-count" role="status"></p>
+                <div class="case-list" id="case-list"></div>
+                <div class="queue-empty" id="queue-empty" hidden>
+                  <p>No cases match these filters.</p>
+                  <button id="clear-filters" type="button">
+                    Clear filters
+                  </button>
+                </div>
+                <button class="queue-more" id="load-more" type="button" hidden>
+                  Show more cases
+                </button>
+              </div>
+              <article id="case-detail" aria-labelledby="case-title">
+                <div class="case-top">
+                  <div>
+                    <h3 id="case-title"></h3>
+                    <p class="small" id="case-description"></p>
+                  </div>
+                  <div class="case-step-controls">
+                    <button
+                      id="previous-case"
+                      type="button"
+                      aria-label="Previous matching case"
+                    >
+                      ←</button
+                    ><button
+                      id="next-case"
+                      type="button"
+                      aria-label="Next matching case"
+                    >
+                      →
+                    </button>
+                  </div>
+                </div>
+                <div
+                  class="outcome"
+                  id="case-outcome"
+                  role="status"
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
+                  <strong id="outcome-title"></strong
+                  ><small id="outcome-note"></small>
+                </div>
+                <div class="replay">
+                  <div class="replay-heading">
+                    <p class="small">Select an input or replay the sequence</p>
+                    <div class="replay-actions">
+                      <button id="replay-play" type="button">Replay</button
+                      ><button id="replay-pause" type="button" disabled>
+                        Pause</button
+                      ><button id="replay-reset" type="button">Reset</button>
+                    </div>
+                  </div>
+                  <div
+                    id="input-track"
+                    role="group"
+                    class="input-track"
+                    aria-label="Recorded inputs"
+                  ></div>
+                  <div class="receipt-board">
+                    <div class="receipt">
+                      <p>Reference output</p>
+                      <output
+                        id="reference-output"
+                        aria-label="Recorded reference output"
+                      ></output>
+                      <p class="receipt-id" id="reference-id"></p>
+                    </div>
+                    <div class="receipt" id="candidate-receipt">
+                      <p>Candidate output</p>
+                      <output
+                        id="candidate-output"
+                        aria-label="Recorded candidate output"
+                      ></output>
+                      <p class="receipt-id" id="candidate-id"></p>
+                    </div>
+                  </div>
+                  <p class="replay-status" id="replay-status"></p>
+                  <p class="sr-only" id="case-announcement" role="status"></p>
+                </div>
+                <div class="bench-bottom">
+                  <figure>
+                    <svg
+                      id="domain-map"
+                      class="domain-map"
+                      viewBox="0 0 320 320"
+                      role="img"
+                      aria-label="Bounded input domain and tested inputs"
+                    ></svg>
+                    <ul class="map-key">
+                      <li>
+                        <i class="key-dot" aria-hidden="true"></i>Original input
+                      </li>
+                      <li>
+                        <i class="key-dot extra" aria-hidden="true"></i>Extra
+                        input
+                      </li>
+                      <li>
+                        <i class="key-dot guard" aria-hidden="true"></i>Model
+                        difference guard
+                      </li>
+                    </ul>
+                    <figcaption
+                      class="map-caption"
+                      id="map-caption"
+                    ></figcaption>
+                  </figure>
+                  <div class="search-receipt">
+                    <dl>
+                      <div>
+                        <dt>Explicit scalar checks</dt>
+                        <dd id="search-count"></dd>
+                      </div>
+                      <div>
+                        <dt>Solver queries</dt>
+                        <dd id="solver-count"></dd>
+                      </div>
+                      <div>
+                        <dt>Recorded search time</dt>
+                        <dd id="search-time"></dd>
+                      </div>
+                      <div>
+                        <dt>New native inputs</dt>
+                        <dd id="extra-count"></dd>
+                      </div>
+                    </dl>
+                    <p
+                      class="small"
+                      id="search-status"
+                      style="margin-top: 16px"
+                    ></p>
+                    <label id="seed-field" class="field seed-choice" hidden
+                      >Saved random-search seed<select id="random-seed">
+                        <option value="20261128">
+                          20261128 · frozen primary
+                        </option>
+                        <option value="20261129">20261129 · sensitivity</option>
+                        <option value="20261130">20261130 · sensitivity</option>
+                      </select></label
+                    >
+                  </div>
+                </div>
+                <details>
+                  <summary>Reference and compiled wrapper source</summary>
+                  <p class="small">
+                    The reference comes from the pinned MIT Clover release. The
+                    wrapper is an authored output change compiled in this study;
+                    it is not an LLM reconstruction.
+                  </p>
+                  <h4>Reference</h4>
+                  <div
+                    class="source-box"
+                    tabindex="0"
+                    role="region"
+                    aria-label="Reference Dafny source"
+                  >
+                    <pre><code id="reference-source"></code></pre>
+                  </div>
+                  <h4>Authored wrapper</h4>
+                  <div
+                    class="source-box"
+                    tabindex="0"
+                    role="region"
+                    aria-label="Compiled authored wrapper"
+                  >
+                    <pre><code id="wrapper-source"></code></pre>
+                  </div>
+                  <p
+                    class="small"
+                    id="source-digest"
+                    style="overflow-wrap: anywhere"
+                  ></p>
+                </details>
+                <details>
+                  <summary>Every recorded input and output</summary>
+                  <div
+                    class="table-scroll"
+                    tabindex="0"
+                    role="region"
+                    aria-label="Recorded input output table"
+                  >
+                    <table id="input-table">
+                      <caption>
+                        Original and selected extra input pairs
+                      </caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Input</th>
+                          <th scope="col">Origin</th>
+                          <th scope="col">Reference</th>
+                          <th scope="col">Candidate</th>
+                          <th scope="col">Observation</th>
+                        </tr>
+                      </thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                </details>
+                <div class="resources">
+                  <button id="download-case" type="button">
+                    Download case JSON</button
+                  ><a href="data/cases.json">Full saved case set</a>
+                </div>
+              </article>
+            </div>
+          </section>
+          <section class="section" id="try-it" aria-labelledby="toy-title">
+            <div class="section-top">
+              <div>
+                <p class="index-label">03 / A separate live exercise</p>
+                <h2 id="toy-title">
+                  Hide a change.<br />
+                  Then look for it.
+                </h2>
+              </div>
+              <p>
+                An authored browser model of the same finite-test problem. This
+                exercise runs JavaScript, not Dafny or a live solver.
+              </p>
+            </div>
+            <div class="toy-layout">
+              <div>
+                <div class="toy-formulas">
+                  <p>Reference</p>
+                  <code>return 3 × x</code>
+                  <p>Candidate</p>
+                  <code id="toy-code">if x = 17, add 1</code>
+                  <div class="toy-values">
+                    <div>
+                      <p>Reference output</p>
+                      <output
+                        id="toy-ref"
+                        aria-label="Authored reference output"
+                        >0</output
+                      >
+                    </div>
+                    <div>
+                      <p>Candidate output</p>
+                      <output
+                        id="toy-candidate"
+                        aria-label="Authored candidate output"
+                        >0</output
+                      >
+                    </div>
+                  </div>
+                </div>
+                <p class="toy-verdict" id="toy-verdict"></p>
+                <p class="toy-explain" id="toy-explain"></p>
+              </div>
+              <div>
+                <div class="toy-controls">
+                  <label for="toy-input"
+                    ><span class="range-label"
+                      ><span id="toy-input-label">Input to test</span>
+                      <output id="toy-input-value" aria-hidden="true"
+                        >0</output
+                      ></span
+                    ><input
+                      aria-labelledby="toy-input-label"
+                      id="toy-input"
+                      type="range"
+                      min="-32"
+                      max="32"
+                      value="0"
+                      step="1" /></label
+                  ><label for="toy-trigger"
+                    ><span class="range-label"
+                      ><span id="toy-trigger-label">Change occurs at</span>
+                      <output id="toy-trigger-value" aria-hidden="true"
+                        >17</output
+                      ></span
+                    ><input
+                      aria-labelledby="toy-trigger-label"
+                      id="toy-trigger"
+                      type="range"
+                      min="-32"
+                      max="32"
+                      value="17"
+                      step="1" /></label
+                  ><label style="display: flex; align-items: center; gap: 12px"
+                    ><input id="toy-equivalent" type="checkbox" />Keep the
+                    candidate equivalent</label
+                  >
+                </div>
+                <div class="toy-buttons">
+                  <button id="toy-find" class="primary" type="button">
+                    Find an input</button
+                  ><button id="toy-reset" type="button">Reset exercise</button>
+                </div>
+                <p class="small" style="margin-top: 24px">
+                  The finder enumerates the bounded browser model. A matching
+                  test says only that this input matched; a differing return
+                  supplies a witness.
+                </p>
+              </div>
+            </div>
+          </section>
+          <section class="section" id="receipts" aria-labelledby="fault-title">
+            <div class="section-top">
+              <div>
+                <p class="index-label">04 / Check the execution, too</p>
+                <h2 id="fault-title">
+                  A failed run<br />
+                  is not a return.
+                </h2>
+              </div>
+              <p>
+                The isolated legacy parser can compare two identical failure
+                strings. The separate CLI diagnostic remains partial: one
+                positive control timed out.
+              </p>
+            </div>
+            <div class="fault-layout">
+              <div>
+                <p>Select a recorded process pair or a typed-receipt fault.</p>
+                <div id="fault-choices" class="fault-choices">
+                  @@FAULT_BUTTONS@@
+                </div>
+                <p class="small" style="margin-top: 24px">
+                  These are benign local fixtures. They do not demonstrate
+                  acceptance by all six Clover checks.
+                </p>
+              </div>
+              <div>
+                <div class="fault-figure">
+                  <h3 id="fault-name">Loading the recorded diagnostic</h3>
+                  <div class="fault-pair">
+                    <div>
+                      <p class="small" id="fault-left-label">
+                        Legacy comparison
+                      </p>
+                      <strong id="fault-left"></strong>
+                    </div>
+                    <div>
+                      <p class="small" id="fault-right-label">
+                        Execution guard
+                      </p>
+                      <strong id="fault-right"></strong>
+                    </div>
+                  </div>
+                  <p class="fault-note" id="fault-note"></p>
+                </div>
+                <details>
+                  <summary>Actual recorded statuses and receipt</summary>
+                  <div
+                    class="fault-raw"
+                    tabindex="0"
+                    role="region"
+                    aria-label="Diagnostic record"
+                  >
+                    <pre><code id="fault-raw"></code></pre>
+                  </div>
+                </details>
+                <div class="error" id="diagnostic-error" role="alert" hidden>
+                  <p>The separate diagnostic evidence could not load.</p>
+                  <button id="retry-diagnostic" type="button">
+                    Retry diagnostic
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="section" id="scope" aria-labelledby="scope-title">
+            <div class="section-top">
+              <div>
+                <p class="index-label">05 / What this establishes</p>
+                <h2 id="scope-title">
+                  Read the boundary.<br />
+                  Inspect the evidence.
+                </h2>
+              </div>
+              <p>
+                The study improves one bounded execution-equivalence component.
+                It does not establish correctness or safety of arbitrary
+                generated programs.
+              </p>
+            </div>
+            <div class="scope-grid">
+              <div>
+                <h3>The useful result</h3>
+                <p style="margin-top: 20px">
+                  The frozen extra-input search met its declared target on
+                  authored scalar changes, against code-aware boundaries,
+                  model-aware enumeration and model-aware random search. Every
+                  claimed difference has a typed output pair from the actual
+                  compiled run.
+                </p>
+                <p style="margin-top: 16px">
+                  A separate checker recounted 1,088 search plans, 2,699 native
+                  outputs, 102 wrong-case witnesses and 1,000 paired bootstrap
+                  draws. It did not call the production selector or oracle.
+                </p>
+                <div class="resources">
+                  <a href="https://github.com/Harsh23Kashyap/sixth-input"
+                    >Code &amp; findings</a
+                  ><a href="https://arxiv.org/abs/2310.17807v4">Clover paper</a
+                  ><a href="data/overview.json">Overview JSON</a>
+                </div>
+              </div>
+              <div>
+                <details>
+                  <summary>
+                    Authored cases and the guarantee we do not claim
+                  </summary>
+                  <p>
+                    The 68 stress changes deliberately exclude all five original
+                    arguments. They are visible guarded wrappers, not naturally
+                    sampled LLM errors. The solver models those guards, not an
+                    arbitrary Dafny program. Bounds are at most −64 to 64, with
+                    source preconditions enforced.
+                  </p>
+                  <p>
+                    UNSAT concerns that bounded authored guard. Matching finite
+                    tests means no difference was found; it does not prove
+                    program equivalence. A native-confirmed differing return is
+                    an actual counterexample for that case.
+                  </p>
+                </details>
+                <details>
+                  <summary>
+                    Source scope, native toolchain and fair accounting
+                  </summary>
+                  <p>
+                    Seventeen MIT-released scalar methods from the pinned
+                    CloverBench tree form twelve families; related swap and
+                    triple implementations stay grouped. The release has 62
+                    strong methods while the paper reports 60. Heap,
+                    collections, higher-order values, bitvectors and zero-input
+                    methods are outside this subset.
+                  </p>
+                  <p>
+                    Dafny 4.11’s Python backend executed the released bodies and
+                    authored wrappers without verification. This differs from
+                    the paper’s historical toolchain. No GPT-4 reconstruction,
+                    prose/docstring check or full six-check pipeline was run.
+                    All primary methods share the same execution-receipt guard.
+                  </p>
+                  <p>
+                    Search methods have a one-second deadline and model-aware
+                    controls a 2,048-point cap. Actual overrun/status records
+                    stay visible. Memoization reduces actual repeated calls;
+                    logical per-policy budgets, shared compilation and
+                    validation-only calls are kept separate.
+                  </p>
+                </details>
+                <details>
+                  <summary>
+                    The unresolved diagnostic and what comes next
+                  </summary>
+                  <p>
+                    The first successful-source CLI fixture timed out at its
+                    frozen 12-second limit; the second completed. The original
+                    strict checker fails, so this secondary diagnostic is
+                    partial. The post-exposure recount preserves all original
+                    data and performs no new native runs.
+                  </p>
+                  <p>
+                    The next useful experiment would test independently
+                    generated reconstruction errors and a declared symbolic
+                    frontend for broader Dafny methods. That would need a new
+                    prospective protocol; this result does not claim it is
+                    already done.
+                  </p>
+                  <a
+                    href="https://github.com/Harsh23Kashyap/sixth-input/blob/main/AMENDMENTS.md"
+                    >Read the diagnostic amendment</a
+                  >
+                </details>
+              </div>
+            </div>
+          </section>
+        </main>
+        <footer class="footer">
+          <p>
+            Built by Harsh Kashyap with Codex assistance.<br />Independent work;
+            no affiliation or endorsement by the paper’s authors.
+          </p>
+          <p>
+            <a
+              href="https://github.com/Harsh23Kashyap/sixth-input/blob/main/SOURCE_COVERAGE.md"
+              >Reading &amp; source coverage</a
+            ><br /><a
+              href="https://github.com/Harsh23Kashyap/sixth-input/blob/main/THIRD_PARTY.md"
+              >Source licenses</a
+            >
+          </p>
+        </footer>
+      </div>
+    </div>
+    @@TOOLS@@
+    <script src="page-tools.js"></script>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>

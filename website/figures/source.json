@@ -1,0 +1,7 @@
+{
+  "source": "results/study.json",
+  "source_sha256": "6428c8b90b9a093af404a8c8621b20a5387e665ef076a7bd47beec7fb920cd52",
+  "scientific_commit": "6ca82fc09467abca8aa7a6fccfe0334086787c3b",
+  "matplotlib": "3.11.0",
+  "scope": "Saved-result figures; no new native execution or statistical refitting"
+}
