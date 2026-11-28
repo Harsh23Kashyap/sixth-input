@@ -2,7 +2,7 @@
 
 An execution-equivalence workbench inspired by [Clover](https://arxiv.org/abs/2310.17807v4). It keeps the five supplied tests, adds a bounded search for another input, and shows the outputs and receipts that actually ran.
 
-[Open the application](https://harsh23kashyap.github.io/sixth-input/) · [Findings](FINDINGS.md) · [Frozen protocol](PROTOCOL.md) · [Validation](VALIDATION.md)
+[Open the application](https://harsh23kashyap.github.io/sixth-input/) · [Findings](FINDINGS.md) · [Frozen protocol](PROTOCOL.md) · [Validation](VALIDATION.md) · [Application QA](QUALITY.md)
 
 On 68 authored rare-input changes to 17 released scalar programs, the frozen cvc5 search found every difference. Its equal-family catch rate improved by 13.89 percentage points over the strongest fixed primary control, with a paired 12-family interval of [4.17, 18.75] points. It met the prespecified 10-point target; none of 34 constructed equivalent cases was rejected.
 
