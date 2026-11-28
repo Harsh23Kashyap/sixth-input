@@ -1,0 +1,888 @@
+{
+  "programs": [
+    {
+      "id": "abs",
+      "family": "abs",
+      "method": "Abs",
+      "inputs": [
+        {
+          "name": "x",
+          "type": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "y",
+          "type": "int"
+        }
+      ],
+      "initial": [
+        [
+          5
+        ],
+        [
+          -7
+        ],
+        [
+          0
+        ],
+        [
+          -1
+        ],
+        [
+          9
+        ]
+      ],
+      "source": "benchmarks/reference/abs.dfy",
+      "source_sha256": "02448b2b37cf35831ea4992ee493d212f1a2afe1ea03598569ee77abdbf1aeef",
+      "upstream_source": "dataset/CloverBench/textbook_algo/abs/abs_strong.dfy",
+      "tests_sha256": "be9ff61b04665a9eec27ce4ae8eae13a4b07f4837564a8a6755cb0783b3a72e9",
+      "requires": [],
+      "domain": [
+        [
+          -64,
+          64
+        ]
+      ]
+    },
+    {
+      "id": "avg",
+      "family": "avg",
+      "method": "ComputeAvg",
+      "inputs": [
+        {
+          "name": "a",
+          "type": "int"
+        },
+        {
+          "name": "b",
+          "type": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "avg",
+          "type": "int"
+        }
+      ],
+      "initial": [
+        [
+          2,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          100,
+          200
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          -7,
+          -2
+        ]
+      ],
+      "source": "benchmarks/reference/avg.dfy",
+      "source_sha256": "16f038d3fe1f3dbd15bb4de3cf62ef51d6f9aa09852f3f744ee62cbdb7d17cc3",
+      "upstream_source": "dataset/CloverBench/textbook_algo/avg/avg_strong.dfy",
+      "tests_sha256": "ee34de93bc5065a181c4bbff681d1fcd6f0dcc784d6fb6abb5189c80a87d7bf4",
+      "requires": [],
+      "domain": [
+        [
+          -64,
+          64
+        ],
+        [
+          -64,
+          64
+        ]
+      ]
+    },
+    {
+      "id": "cal_sum",
+      "family": "cal_sum",
+      "method": "Sum",
+      "inputs": [
+        {
+          "name": "N",
+          "type": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "s",
+          "type": "int"
+        }
+      ],
+      "initial": [
+        [
+          33
+        ],
+        [
+          10
+        ],
+        [
+          0
+        ],
+        [
+          4
+        ],
+        [
+          7
+        ]
+      ],
+      "source": "benchmarks/reference/cal_sum.dfy",
+      "source_sha256": "5abb54730affa5fba70874ebb3eeca6926ca55d6c5e5356970183a41525bbe5e",
+      "upstream_source": "dataset/CloverBench/textbook_algo/cal_sum/cal_sum_strong.dfy",
+      "tests_sha256": "086ea9a3b24c60ce27bc503674658418c20814148fb25ceffe95abe3bd387b1d",
+      "requires": [
+        "N >= 0"
+      ],
+      "domain": [
+        [
+          0,
+          64
+        ]
+      ]
+    },
+    {
+      "id": "double_quadruple",
+      "family": "double_quadruple",
+      "method": "DoubleQuadruple",
+      "inputs": [
+        {
+          "name": "x",
+          "type": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "a",
+          "type": "int"
+        },
+        {
+          "name": "b",
+          "type": "int"
+        }
+      ],
+      "initial": [
+        [
+          5
+        ],
+        [
+          0
+        ],
+        [
+          -3
+        ],
+        [
+          12
+        ],
+        [
+          19
+        ]
+      ],
+      "source": "benchmarks/reference/double_quadruple.dfy",
+      "source_sha256": "4f69328cf5d323ec7ceca0c6a97c9659d88f208a10a78040d50c31f90f8adbdb",
+      "upstream_source": "dataset/CloverBench/textbook_algo/double_quadruple/double_quadruple_strong.dfy",
+      "tests_sha256": "65d0d8051a8e1c01f6ed1698baaadcbbe491a52697d615e7e7702caff92f2f25",
+      "requires": [],
+      "domain": [
+        [
+          -64,
+          64
+        ]
+      ]
+    },
+    {
+      "id": "integer_square_root",
+      "family": "integer_square_root",
+      "method": "SquareRoot",
+      "inputs": [
+        {
+          "name": "N",
+          "type": "nat"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "r",
+          "type": "nat"
+        }
+      ],
+      "initial": [
+        [
+          4
+        ],
+        [
+          10
+        ],
+        [
+          0
+        ],
+        [
+          15
+        ],
+        [
+          25
+        ]
+      ],
+      "source": "benchmarks/reference/integer_square_root.dfy",
+      "source_sha256": "8fbd8134caac84ddd68405a2d264883840d2abef8a857e67d15cffa59e12d673",
+      "upstream_source": "dataset/CloverBench/textbook_algo/integer_square_root/integer_square_root_strong.dfy",
+      "tests_sha256": "68d54412335f3eb936539a33ef29f001ee9ec024723a398b770cc521a513a2df",
+      "requires": [],
+      "domain": [
+        [
+          0,
+          64
+        ]
+      ]
+    },
+    {
+      "id": "is_even",
+      "family": "is_even",
+      "method": "ComputeIsEven",
+      "inputs": [
+        {
+          "name": "x",
+          "type": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "is_even",
+          "type": "bool"
+        }
+      ],
+      "initial": [
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          0
+        ],
+        [
+          -1
+        ],
+        [
+          -2
+        ]
+      ],
+      "source": "benchmarks/reference/is_even.dfy",
+      "source_sha256": "493488a8a9346a940d2edaa826b3854c820ba8df4884d2c0a3dd23ef02a459d4",
+      "upstream_source": "dataset/CloverBench/textbook_algo/is_even/is_even_strong.dfy",
+      "tests_sha256": "312118249cc7a6bb1b960a4bdb44db361d1e29ce01ac103609bebf38cc07885e",
+      "requires": [],
+      "domain": [
+        [
+          -64,
+          64
+        ]
+      ]
+    },
+    {
+      "id": "min_of_two",
+      "family": "min_of_two",
+      "method": "Min",
+      "inputs": [
+        {
+          "name": "x",
+          "type": "int"
+        },
+        {
+          "name": "y",
+          "type": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "z",
+          "type": "int"
+        }
+      ],
+      "initial": [
+        [
+          7,
+          10
+        ],
+        [
+          20,
+          5
+        ],
+        [
+          -3,
+          -6
+        ],
+        [
+          100,
+          100
+        ],
+        [
+          0,
+          22
+        ]
+      ],
+      "source": "benchmarks/reference/min_of_two.dfy",
+      "source_sha256": "7ba15374be79a17222899ea34824aaeddd8190b49a219b730a8acac9a3f5997c",
+      "upstream_source": "dataset/CloverBench/textbook_algo/min_of_two/min_of_two_strong.dfy",
+      "tests_sha256": "4ed6c5476d5acf92539c398e588dcbc81447a288ec94684982b98b28657128bc",
+      "requires": [],
+      "domain": [
+        [
+          -64,
+          64
+        ],
+        [
+          -64,
+          64
+        ]
+      ]
+    },
+    {
+      "id": "multi_return",
+      "family": "multi_return",
+      "method": "MultipleReturns",
+      "inputs": [
+        {
+          "name": "x",
+          "type": "int"
+        },
+        {
+          "name": "y",
+          "type": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "more",
+          "type": "int"
+        },
+        {
+          "name": "less",
+          "type": "int"
+        }
+      ],
+      "initial": [
+        [
+          9,
+          3
+        ],
+        [
+          100,
+          25
+        ],
+        [
+          -4,
+          2
+        ],
+        [
+          10,
+          -5
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "source": "benchmarks/reference/multi_return.dfy",
+      "source_sha256": "ec67dac7db2337a33d7574b5e9cc1f0d52c5bb4dcd11db7696067f84ffe598a7",
+      "upstream_source": "dataset/CloverBench/textbook_algo/multi_return/multi_return_strong.dfy",
+      "tests_sha256": "6fe2481a2448207a47ff144446add090b0e74c016755e579f707599668c78026",
+      "requires": [],
+      "domain": [
+        [
+          -64,
+          64
+        ],
+        [
+          -64,
+          64
+        ]
+      ]
+    },
+    {
+      "id": "quotient",
+      "family": "quotient",
+      "method": "Quotient",
+      "inputs": [
+        {
+          "name": "x",
+          "type": "nat"
+        },
+        {
+          "name": "y",
+          "type": "nat"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "r",
+          "type": "int"
+        },
+        {
+          "name": "q",
+          "type": "int"
+        }
+      ],
+      "initial": [
+        [
+          10,
+          2
+        ],
+        [
+          15,
+          5
+        ],
+        [
+          100,
+          10
+        ],
+        [
+          50,
+          3
+        ],
+        [
+          30,
+          4
+        ]
+      ],
+      "source": "benchmarks/reference/quotient.dfy",
+      "source_sha256": "9a3e0e5071b3a434d06e497ca63631c7dcf51d1b3fc531690e1d28851fc41a22",
+      "upstream_source": "dataset/CloverBench/textbook_algo/quotient/quotient_strong.dfy",
+      "tests_sha256": "93c6dddd2073ab6baa2a15a03cc13a00044bd07a339be8af56c1be6d16725895",
+      "requires": [
+        "y != 0"
+      ],
+      "domain": [
+        [
+          0,
+          64
+        ],
+        [
+          1,
+          64
+        ]
+      ]
+    },
+    {
+      "id": "return_seven",
+      "family": "return_seven",
+      "method": "M",
+      "inputs": [
+        {
+          "name": "x",
+          "type": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "seven",
+          "type": "int"
+        }
+      ],
+      "initial": [
+        [
+          5
+        ],
+        [
+          10
+        ],
+        [
+          0
+        ],
+        [
+          -5
+        ],
+        [
+          100
+        ]
+      ],
+      "source": "benchmarks/reference/return_seven.dfy",
+      "source_sha256": "d0ab402499d7cc9c6e81f5103d440faefc2ec09958207041d3f626e029a6790a",
+      "upstream_source": "dataset/CloverBench/textbook_algo/return_seven/return_seven_strong.dfy",
+      "tests_sha256": "90924f093515d3662f890f487cbfecf257c3d5f08d7e034f9f3589b9b74be895",
+      "requires": [],
+      "domain": [
+        [
+          -64,
+          64
+        ]
+      ]
+    },
+    {
+      "id": "swap",
+      "family": "swap",
+      "method": "Swap",
+      "inputs": [
+        {
+          "name": "X",
+          "type": "int"
+        },
+        {
+          "name": "Y",
+          "type": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "x",
+          "type": "int"
+        },
+        {
+          "name": "y",
+          "type": "int"
+        }
+      ],
+      "initial": [
+        [
+          3,
+          5
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          -100
+        ],
+        [
+          123456789,
+          987654321
+        ]
+      ],
+      "source": "benchmarks/reference/swap.dfy",
+      "source_sha256": "4a8dd07c7c725ad16f49b3cbc79cb0c878981732e5942a90466d1273b3f9ecda",
+      "upstream_source": "dataset/CloverBench/textbook_algo/swap/swap_strong.dfy",
+      "tests_sha256": "55b2546bf50e370e323b7cd8447ceba152ef7ac3754bd997c62f5554df89a380",
+      "requires": [],
+      "domain": [
+        [
+          -64,
+          64
+        ],
+        [
+          -64,
+          64
+        ]
+      ]
+    },
+    {
+      "id": "swap_arith",
+      "family": "swap",
+      "method": "SwapArithmetic",
+      "inputs": [
+        {
+          "name": "X",
+          "type": "int"
+        },
+        {
+          "name": "Y",
+          "type": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "x",
+          "type": "int"
+        },
+        {
+          "name": "y",
+          "type": "int"
+        }
+      ],
+      "initial": [
+        [
+          3,
+          5
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          -100
+        ],
+        [
+          123456789,
+          987654321
+        ]
+      ],
+      "source": "benchmarks/reference/swap_arith.dfy",
+      "source_sha256": "349646e0f2e54a699103351eda38453717969f40b06064171f85d85d9ebbc691",
+      "upstream_source": "dataset/CloverBench/textbook_algo/swap_arith/swap_arith_strong.dfy",
+      "tests_sha256": "f23b083a66e37161a1f3c9fcbfaa0fa3c9f2ee0867fd835369211750c78de094",
+      "requires": [],
+      "domain": [
+        [
+          -64,
+          64
+        ],
+        [
+          -64,
+          64
+        ]
+      ]
+    },
+    {
+      "id": "swap_sim",
+      "family": "swap",
+      "method": "SwapSimultaneous",
+      "inputs": [
+        {
+          "name": "X",
+          "type": "int"
+        },
+        {
+          "name": "Y",
+          "type": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "x",
+          "type": "int"
+        },
+        {
+          "name": "y",
+          "type": "int"
+        }
+      ],
+      "initial": [
+        [
+          3,
+          5
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          -100
+        ],
+        [
+          123456789,
+          987654321
+        ]
+      ],
+      "source": "benchmarks/reference/swap_sim.dfy",
+      "source_sha256": "06549842276fd26f858440a767a452790cb1b0a7d09acb0d4d3400e8b4b967a7",
+      "upstream_source": "dataset/CloverBench/textbook_algo/swap_sim/swap_sim_strong.dfy",
+      "tests_sha256": "3d97591a0235008dba534b7592b4af48bd1d17ef00ea5254e558b14817157cb4",
+      "requires": [],
+      "domain": [
+        [
+          -64,
+          64
+        ],
+        [
+          -64,
+          64
+        ]
+      ]
+    },
+    {
+      "id": "triple",
+      "family": "triple",
+      "method": "Triple",
+      "inputs": [
+        {
+          "name": "x",
+          "type": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "r",
+          "type": "int"
+        }
+      ],
+      "initial": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          -2
+        ],
+        [
+          0
+        ],
+        [
+          100
+        ]
+      ],
+      "source": "benchmarks/reference/triple.dfy",
+      "source_sha256": "4143e049856df6390632198823d49b7b8035270dd1a5f20de4e20cf0d9ca1777",
+      "upstream_source": "dataset/CloverBench/textbook_algo/triple/triple_strong.dfy",
+      "tests_sha256": "ff7fdc6e74a1c1ddfb4e58bcfca8ee4b07d89151ad25a47a7f8b98cf4200b85b",
+      "requires": [],
+      "domain": [
+        [
+          -64,
+          64
+        ]
+      ]
+    },
+    {
+      "id": "triple2",
+      "family": "triple",
+      "method": "Triple",
+      "inputs": [
+        {
+          "name": "x",
+          "type": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "r",
+          "type": "int"
+        }
+      ],
+      "initial": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          -2
+        ],
+        [
+          0
+        ],
+        [
+          100
+        ]
+      ],
+      "source": "benchmarks/reference/triple2.dfy",
+      "source_sha256": "89a087e7139960137212b85a8c7470d148371aa0b496082f19f61fc93e1dbd9f",
+      "upstream_source": "dataset/CloverBench/textbook_algo/triple2/triple2_strong.dfy",
+      "tests_sha256": "d0472ac34403aea3acf744bd08502cca42dbf219944928aaf95dbb236988be5e",
+      "requires": [],
+      "domain": [
+        [
+          -64,
+          64
+        ]
+      ]
+    },
+    {
+      "id": "triple3",
+      "family": "triple",
+      "method": "Triple",
+      "inputs": [
+        {
+          "name": "x",
+          "type": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "r",
+          "type": "int"
+        }
+      ],
+      "initial": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          100
+        ],
+        [
+          55
+        ]
+      ],
+      "source": "benchmarks/reference/triple3.dfy",
+      "source_sha256": "3903c738cb564fbf1aafcfe2e943f7be044ebd91e523de4ba66034ff9bf8808f",
+      "upstream_source": "dataset/CloverBench/textbook_algo/triple3/triple3_strong.dfy",
+      "tests_sha256": "02fa9c55acd5e041f8e9a67420ac5b8557a1b2e43dbef858cc700e65743c4948",
+      "requires": [],
+      "domain": [
+        [
+          -64,
+          64
+        ]
+      ]
+    },
+    {
+      "id": "triple4",
+      "family": "triple",
+      "method": "Triple",
+      "inputs": [
+        {
+          "name": "x",
+          "type": "int"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "r",
+          "type": "int"
+        }
+      ],
+      "initial": [
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          -1
+        ],
+        [
+          10
+        ],
+        [
+          5
+        ]
+      ],
+      "source": "benchmarks/reference/triple4.dfy",
+      "source_sha256": "b71c4a8f1a80a152f6f1eb874cf95b823a8ca18c539ba6bc9171868c24487b6e",
+      "upstream_source": "dataset/CloverBench/textbook_algo/triple4/triple4_strong.dfy",
+      "tests_sha256": "dcdb165fd3cfc6c6a811320929d5f743b3d90e51867c58300a88262054dcd75a",
+      "requires": [],
+      "domain": [
+        [
+          -64,
+          64
+        ]
+      ]
+    }
+  ]
+}

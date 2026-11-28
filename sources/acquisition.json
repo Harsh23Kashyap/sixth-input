@@ -1,0 +1,131 @@
+{
+  "repository": "https://github.com/stanford-centaur/Clover",
+  "commit": "c91cc17ceb7115eca9fdd1db068e7a925010ed64",
+  "license": "MIT; Copyright (c) 2023 Livia Sun; see Clover-MIT.txt",
+  "paper": {
+    "url": "https://arxiv.org/abs/2310.17807v4",
+    "sha256": "47c5fe50887da6c87be05bf7e9cec976bdcbae5507898a4f97dee6ea5afc7291",
+    "redistributed": false
+  },
+  "selected": [
+    {
+      "program": "abs",
+      "source_path": "dataset/CloverBench/textbook_algo/abs/abs_strong.dfy",
+      "source_sha256": "02448b2b37cf35831ea4992ee493d212f1a2afe1ea03598569ee77abdbf1aeef",
+      "test_sha256": "be9ff61b04665a9eec27ce4ae8eae13a4b07f4837564a8a6755cb0783b3a72e9",
+      "local_adaptation": "Original strong body retained; five constant argument tuples extracted from released driver, not its embedded reference body."
+    },
+    {
+      "program": "avg",
+      "source_path": "dataset/CloverBench/textbook_algo/avg/avg_strong.dfy",
+      "source_sha256": "16f038d3fe1f3dbd15bb4de3cf62ef51d6f9aa09852f3f744ee62cbdb7d17cc3",
+      "test_sha256": "ee34de93bc5065a181c4bbff681d1fcd6f0dcc784d6fb6abb5189c80a87d7bf4",
+      "local_adaptation": "Original strong body retained; five constant argument tuples extracted from released driver, not its embedded reference body."
+    },
+    {
+      "program": "cal_sum",
+      "source_path": "dataset/CloverBench/textbook_algo/cal_sum/cal_sum_strong.dfy",
+      "source_sha256": "5abb54730affa5fba70874ebb3eeca6926ca55d6c5e5356970183a41525bbe5e",
+      "test_sha256": "086ea9a3b24c60ce27bc503674658418c20814148fb25ceffe95abe3bd387b1d",
+      "local_adaptation": "Original strong body retained; five constant argument tuples extracted from released driver, not its embedded reference body."
+    },
+    {
+      "program": "double_quadruple",
+      "source_path": "dataset/CloverBench/textbook_algo/double_quadruple/double_quadruple_strong.dfy",
+      "source_sha256": "4f69328cf5d323ec7ceca0c6a97c9659d88f208a10a78040d50c31f90f8adbdb",
+      "test_sha256": "65d0d8051a8e1c01f6ed1698baaadcbbe491a52697d615e7e7702caff92f2f25",
+      "local_adaptation": "Original strong body retained; five constant argument tuples extracted from released driver, not its embedded reference body."
+    },
+    {
+      "program": "integer_square_root",
+      "source_path": "dataset/CloverBench/textbook_algo/integer_square_root/integer_square_root_strong.dfy",
+      "source_sha256": "8fbd8134caac84ddd68405a2d264883840d2abef8a857e67d15cffa59e12d673",
+      "test_sha256": "68d54412335f3eb936539a33ef29f001ee9ec024723a398b770cc521a513a2df",
+      "local_adaptation": "Original strong body retained; five constant argument tuples extracted from released driver, not its embedded reference body."
+    },
+    {
+      "program": "is_even",
+      "source_path": "dataset/CloverBench/textbook_algo/is_even/is_even_strong.dfy",
+      "source_sha256": "493488a8a9346a940d2edaa826b3854c820ba8df4884d2c0a3dd23ef02a459d4",
+      "test_sha256": "312118249cc7a6bb1b960a4bdb44db361d1e29ce01ac103609bebf38cc07885e",
+      "local_adaptation": "Original strong body retained; five constant argument tuples extracted from released driver, not its embedded reference body."
+    },
+    {
+      "program": "min_of_two",
+      "source_path": "dataset/CloverBench/textbook_algo/min_of_two/min_of_two_strong.dfy",
+      "source_sha256": "7ba15374be79a17222899ea34824aaeddd8190b49a219b730a8acac9a3f5997c",
+      "test_sha256": "4ed6c5476d5acf92539c398e588dcbc81447a288ec94684982b98b28657128bc",
+      "local_adaptation": "Original strong body retained; five constant argument tuples extracted from released driver, not its embedded reference body."
+    },
+    {
+      "program": "multi_return",
+      "source_path": "dataset/CloverBench/textbook_algo/multi_return/multi_return_strong.dfy",
+      "source_sha256": "ec67dac7db2337a33d7574b5e9cc1f0d52c5bb4dcd11db7696067f84ffe598a7",
+      "test_sha256": "6fe2481a2448207a47ff144446add090b0e74c016755e579f707599668c78026",
+      "local_adaptation": "Original strong body retained; five constant argument tuples extracted from released driver, not its embedded reference body."
+    },
+    {
+      "program": "quotient",
+      "source_path": "dataset/CloverBench/textbook_algo/quotient/quotient_strong.dfy",
+      "source_sha256": "9a3e0e5071b3a434d06e497ca63631c7dcf51d1b3fc531690e1d28851fc41a22",
+      "test_sha256": "93c6dddd2073ab6baa2a15a03cc13a00044bd07a339be8af56c1be6d16725895",
+      "local_adaptation": "Original strong body retained; five constant argument tuples extracted from released driver, not its embedded reference body."
+    },
+    {
+      "program": "return_seven",
+      "source_path": "dataset/CloverBench/textbook_algo/return_seven/return_seven_strong.dfy",
+      "source_sha256": "d0ab402499d7cc9c6e81f5103d440faefc2ec09958207041d3f626e029a6790a",
+      "test_sha256": "90924f093515d3662f890f487cbfecf257c3d5f08d7e034f9f3589b9b74be895",
+      "local_adaptation": "Original strong body retained; five constant argument tuples extracted from released driver, not its embedded reference body."
+    },
+    {
+      "program": "swap",
+      "source_path": "dataset/CloverBench/textbook_algo/swap/swap_strong.dfy",
+      "source_sha256": "4a8dd07c7c725ad16f49b3cbc79cb0c878981732e5942a90466d1273b3f9ecda",
+      "test_sha256": "55b2546bf50e370e323b7cd8447ceba152ef7ac3754bd997c62f5554df89a380",
+      "local_adaptation": "Original strong body retained; five constant argument tuples extracted from released driver, not its embedded reference body."
+    },
+    {
+      "program": "swap_arith",
+      "source_path": "dataset/CloverBench/textbook_algo/swap_arith/swap_arith_strong.dfy",
+      "source_sha256": "349646e0f2e54a699103351eda38453717969f40b06064171f85d85d9ebbc691",
+      "test_sha256": "f23b083a66e37161a1f3c9fcbfaa0fa3c9f2ee0867fd835369211750c78de094",
+      "local_adaptation": "Original strong body retained; five constant argument tuples extracted from released driver, not its embedded reference body."
+    },
+    {
+      "program": "swap_sim",
+      "source_path": "dataset/CloverBench/textbook_algo/swap_sim/swap_sim_strong.dfy",
+      "source_sha256": "06549842276fd26f858440a767a452790cb1b0a7d09acb0d4d3400e8b4b967a7",
+      "test_sha256": "3d97591a0235008dba534b7592b4af48bd1d17ef00ea5254e558b14817157cb4",
+      "local_adaptation": "Original strong body retained; five constant argument tuples extracted from released driver, not its embedded reference body."
+    },
+    {
+      "program": "triple",
+      "source_path": "dataset/CloverBench/textbook_algo/triple/triple_strong.dfy",
+      "source_sha256": "4143e049856df6390632198823d49b7b8035270dd1a5f20de4e20cf0d9ca1777",
+      "test_sha256": "ff7fdc6e74a1c1ddfb4e58bcfca8ee4b07d89151ad25a47a7f8b98cf4200b85b",
+      "local_adaptation": "Original strong body retained; five constant argument tuples extracted from released driver, not its embedded reference body."
+    },
+    {
+      "program": "triple2",
+      "source_path": "dataset/CloverBench/textbook_algo/triple2/triple2_strong.dfy",
+      "source_sha256": "89a087e7139960137212b85a8c7470d148371aa0b496082f19f61fc93e1dbd9f",
+      "test_sha256": "d0472ac34403aea3acf744bd08502cca42dbf219944928aaf95dbb236988be5e",
+      "local_adaptation": "Original strong body retained; five constant argument tuples extracted from released driver, not its embedded reference body."
+    },
+    {
+      "program": "triple3",
+      "source_path": "dataset/CloverBench/textbook_algo/triple3/triple3_strong.dfy",
+      "source_sha256": "3903c738cb564fbf1aafcfe2e943f7be044ebd91e523de4ba66034ff9bf8808f",
+      "test_sha256": "02fa9c55acd5e041f8e9a67420ac5b8557a1b2e43dbef858cc700e65743c4948",
+      "local_adaptation": "Original strong body retained; five constant argument tuples extracted from released driver, not its embedded reference body."
+    },
+    {
+      "program": "triple4",
+      "source_path": "dataset/CloverBench/textbook_algo/triple4/triple4_strong.dfy",
+      "source_sha256": "b71c4a8f1a80a152f6f1eb874cf95b823a8ca18c539ba6bc9171868c24487b6e",
+      "test_sha256": "dcdb165fd3cfc6c6a811320929d5f743b3d90e51867c58300a88262054dcd75a",
+      "local_adaptation": "Original strong body retained; five constant argument tuples extracted from released driver, not its embedded reference body."
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "strong_files": [
+    {
+      "program": "abs",
+      "included": true,
+      "source_sha256": "02448b2b37cf35831ea4992ee493d212f1a2afe1ea03598569ee77abdbf1aeef",
+      "reason": "Included: audited scalar input/output method; selected source and five-input driver read through EOF."
+    },
+    {
+      "program": "all_digits",
+      "included": false,
+      "source_sha256": "f631c633932fc377dc0f89b7f62545639ec40c9ea33b1aa0b39a5b0e2f4ff323",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "array_append",
+      "included": false,
+      "source_sha256": "572b60da7af30e270db388dd90456a4244d22a27cf88515864e63ac70bdda8c6",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "array_concat",
+      "included": false,
+      "source_sha256": "2a786c2195df9511227f7641c1782a09e5230a94918fada6e47ae17400392f86",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "array_copy",
+      "included": false,
+      "source_sha256": "9f7f78547315b4dfe7695a14615823e1b45ad277379113ae9fd447ab93af263c",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "array_product",
+      "included": false,
+      "source_sha256": "8e2bd71c8d88ecb0d94379b25c27e24f94efd0af629c511b15dce0574947065a",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "array_sum",
+      "included": false,
+      "source_sha256": "aa6bcef643aa2cc14bbbb9b7dbd8d08dc8c3f196c7158e6d4ddb173df0fdae97",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "avg",
+      "included": true,
+      "source_sha256": "16f038d3fe1f3dbd15bb4de3cf62ef51d6f9aa09852f3f744ee62cbdb7d17cc3",
+      "reason": "Included: audited scalar input/output method; selected source and five-input driver read through EOF."
+    },
+    {
+      "program": "below_zero",
+      "included": false,
+      "source_sha256": "dee3741b02c5cf57c4245ae6f42fe2d1b3a265af2d4748dd583a3f4451469818",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "binary_search",
+      "included": false,
+      "source_sha256": "31954be6b770ee710800d01a2af23f4da43ae0181bedadf8d34fd9fffcd4b7c0",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "bubble_sort",
+      "included": false,
+      "source_sha256": "bfff3829342d679a83afc8c39f7f4f40d2addbe0278702ca09393c91ceb2eb2a",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "cal_ans",
+      "included": false,
+      "source_sha256": "2366183d8d73b1304aa40f6a5470326293d2f1b6a768e56c3ddf19eb6d117c6f",
+      "reason": "Excluded: zero inputs leave no extra-input selection problem."
+    },
+    {
+      "program": "cal_sum",
+      "included": true,
+      "source_sha256": "5abb54730affa5fba70874ebb3eeca6926ca55d6c5e5356970183a41525bbe5e",
+      "reason": "Included: audited scalar input/output method; selected source and five-input driver read through EOF."
+    },
+    {
+      "program": "canyon_search",
+      "included": false,
+      "source_sha256": "03017687351944e2d270cab28dc84c895db92f8725825409e110a90214f9c451",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "compare",
+      "included": false,
+      "source_sha256": "70ed5b8a85ebb8453def7efc0cd3439ace1f72335c9678ba3c47de7c2ab1da27",
+      "reason": "Excluded: generic type input outside the declared concrete scalar subset."
+    },
+    {
+      "program": "convert_map_key",
+      "included": false,
+      "source_sha256": "838be278145e9b0b01d5931338f064246e11996ae8e633de04365642657fec62",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "copy_part",
+      "included": false,
+      "source_sha256": "f1c49132eb96eb227b65844f16367bac4ab785be9960b01de4ba9ebf25c9da10",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "count_lessthan",
+      "included": false,
+      "source_sha256": "5cd94c82b452e0ee5da5c2b5f581d145ab056338ceaba41872d2fd6e52fd780e",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "double_array_elements",
+      "included": false,
+      "source_sha256": "f826b3774b053e71a54404b7372aaa9c88130dff03dd2a3bc729a108d10b89c5",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "double_quadruple",
+      "included": true,
+      "source_sha256": "4f69328cf5d323ec7ceca0c6a97c9659d88f208a10a78040d50c31f90f8adbdb",
+      "reason": "Included: audited scalar input/output method; selected source and five-input driver read through EOF."
+    },
+    {
+      "program": "even_list",
+      "included": false,
+      "source_sha256": "3635f932caa65057881a84fd9ce2047e169e1829c764735a27ab261597975e46",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "find",
+      "included": false,
+      "source_sha256": "9c569d06c4b2286e39367fb0467e58876deb7d35bfc1cd5d8502c38c327be240",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "has_close_elements",
+      "included": false,
+      "source_sha256": "10e1fc063dbe50ddad5ee6fbf7140e53e5c9ccc58612f5192430d8c17388b0d4",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "insert",
+      "included": false,
+      "source_sha256": "0b0d661c8e67f38a4d498e0f3c6666af4d9401cfba5c3b079d2f36542b0be3e0",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "integer_square_root",
+      "included": true,
+      "source_sha256": "8fbd8134caac84ddd68405a2d264883840d2abef8a857e67d15cffa59e12d673",
+      "reason": "Included: audited scalar input/output method; selected source and five-input driver read through EOF."
+    },
+    {
+      "program": "is_even",
+      "included": true,
+      "source_sha256": "493488a8a9346a940d2edaa826b3854c820ba8df4884d2c0a3dd23ef02a459d4",
+      "reason": "Included: audited scalar input/output method; selected source and five-input driver read through EOF."
+    },
+    {
+      "program": "is_palindrome",
+      "included": false,
+      "source_sha256": "99d8367710e3d6232898ced0cc6e062c6b2ce08aecdd53764306bc9b93a5f26b",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "linear_search1",
+      "included": false,
+      "source_sha256": "7c634f3bac9e0cec66ce10960397f23292c3b138fcb1e1ce70c8aa0f2a6df60a",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "linear_search2",
+      "included": false,
+      "source_sha256": "6e081bc7d7338b2ff44e3ca53ff6495e158a341f053dc3f894c90ac3b3054819",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "linear_search3",
+      "included": false,
+      "source_sha256": "4c91980a102cd11b4c8c3f87c5f5948f3da4fad3541517faef21a1eb653e068d",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "longest_prefix",
+      "included": false,
+      "source_sha256": "7abe922ce060e04ffaa4aa3de0d7db2dfcd3c02b2f0f73384d35666023cc5641",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "match",
+      "included": false,
+      "source_sha256": "56f83ebe4327fc7a4e0dc099c1d649967da0113be1715c9724270e800dce1c5a",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "max_array",
+      "included": false,
+      "source_sha256": "9a72845974a28737bdbe8354e0a4d2b08c8cdab1acedf7267a3b8b0424d8f185",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "min_array",
+      "included": false,
+      "source_sha256": "79e9070ee9188c67c24e526c3cd4d65413f367cdc07bbc34a390fb392c543dff",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "min_of_two",
+      "included": true,
+      "source_sha256": "7ba15374be79a17222899ea34824aaeddd8190b49a219b730a8acac9a3f5997c",
+      "reason": "Included: audited scalar input/output method; selected source and five-input driver read through EOF."
+    },
+    {
+      "program": "modify_2d_array",
+      "included": false,
+      "source_sha256": "4af2c4a8f0c2bdfba616e94519138752b74a97cc9b76e74d547603ab040111ae",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "multi_return",
+      "included": true,
+      "source_sha256": "ec67dac7db2337a33d7574b5e9cc1f0d52c5bb4dcd11db7696067f84ffe598a7",
+      "reason": "Included: audited scalar input/output method; selected source and five-input driver read through EOF."
+    },
+    {
+      "program": "online_max",
+      "included": false,
+      "source_sha256": "3ffd0313a99379398ad88d8e4a992e5a00561a052267b9c7a1822daa70ea5c78",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "only_once",
+      "included": false,
+      "source_sha256": "db56c55f3b1b71c7adb4f366986d1e753b15f30498143029efc7b5bb86645bfc",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "quotient",
+      "included": true,
+      "source_sha256": "9a3e0e5071b3a434d06e497ca63631c7dcf51d1b3fc531690e1d28851fc41a22",
+      "reason": "Included: audited scalar input/output method; selected source and five-input driver read through EOF."
+    },
+    {
+      "program": "remove_front",
+      "included": false,
+      "source_sha256": "dcc9b92dccf8a71a42245ea6db50f9fbca1a6ec83a61875ef63a1dc223467456",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "replace",
+      "included": false,
+      "source_sha256": "ecdc95d8da533d181c2962c2ebfdafb67694889e2920643bc64922ccdd8fdb90",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "return_seven",
+      "included": true,
+      "source_sha256": "d0ab402499d7cc9c6e81f5103d440faefc2ec09958207041d3f626e029a6790a",
+      "reason": "Included: audited scalar input/output method; selected source and five-input driver read through EOF."
+    },
+    {
+      "program": "reverse",
+      "included": false,
+      "source_sha256": "1226f9b59403b6510095653f09c3d4c541d89217d81780717f3e4086524029a3",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "rotate",
+      "included": false,
+      "source_sha256": "c5b63cf47e6ff324e5b9863a32f6e138029ed5153dbd26b288f3110985b63364",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "selectionsort",
+      "included": false,
+      "source_sha256": "73b0182c31ce4bc794e0292fe8bf0d8fd498f13658946811a309d5afb132595c",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "seq_to_array",
+      "included": false,
+      "source_sha256": "108edce25ef393938a920393698c14fe6fef5ee73bc2491e9226afe2c6e825b9",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "set_to_seq",
+      "included": false,
+      "source_sha256": "6514c3fecca3a1b707c43cd728e9ba83cab8af999275be985f70ab923e42a28f",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "slope_search",
+      "included": false,
+      "source_sha256": "fece86a69c97eccae15d5235884812af8eb40c6f75700836bd1491693b8dd5f1",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "swap",
+      "included": true,
+      "source_sha256": "4a8dd07c7c725ad16f49b3cbc79cb0c878981732e5942a90466d1273b3f9ecda",
+      "reason": "Included: audited scalar input/output method; selected source and five-input driver read through EOF."
+    },
+    {
+      "program": "swap_arith",
+      "included": true,
+      "source_sha256": "349646e0f2e54a699103351eda38453717969f40b06064171f85d85d9ebbc691",
+      "reason": "Included: audited scalar input/output method; selected source and five-input driver read through EOF."
+    },
+    {
+      "program": "swap_bitvector",
+      "included": false,
+      "source_sha256": "ab704e8a88013052f1fd821ef756d9f2055bd106a0340c7b6dfe3de9b26df619",
+      "reason": "Excluded: bitvector arithmetic outside the declared integer/natural subset."
+    },
+    {
+      "program": "swap_in_array",
+      "included": false,
+      "source_sha256": "d8cfd08547b8a289f11e37189c3a4e315b993cbbeb8b8e651cec571349441c6a",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "swap_sim",
+      "included": true,
+      "source_sha256": "06549842276fd26f858440a767a452790cb1b0a7d09acb0d4d3400e8b4b967a7",
+      "reason": "Included: audited scalar input/output method; selected source and five-input driver read through EOF."
+    },
+    {
+      "program": "test_array",
+      "included": false,
+      "source_sha256": "648519a73f931794ac79a0e7fdb38f6469bbff90db66995c3962e643d6cf75df",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "triple",
+      "included": true,
+      "source_sha256": "4143e049856df6390632198823d49b7b8035270dd1a5f20de4e20cf0d9ca1777",
+      "reason": "Included: audited scalar input/output method; selected source and five-input driver read through EOF."
+    },
+    {
+      "program": "triple2",
+      "included": true,
+      "source_sha256": "89a087e7139960137212b85a8c7470d148371aa0b496082f19f61fc93e1dbd9f",
+      "reason": "Included: audited scalar input/output method; selected source and five-input driver read through EOF."
+    },
+    {
+      "program": "triple3",
+      "included": true,
+      "source_sha256": "3903c738cb564fbf1aafcfe2e943f7be044ebd91e523de4ba66034ff9bf8808f",
+      "reason": "Included: audited scalar input/output method; selected source and five-input driver read through EOF."
+    },
+    {
+      "program": "triple4",
+      "included": true,
+      "source_sha256": "b71c4a8f1a80a152f6f1eb874cf95b823a8ca18c539ba6bc9171868c24487b6e",
+      "reason": "Included: audited scalar input/output method; selected source and five-input driver read through EOF."
+    },
+    {
+      "program": "two_sum",
+      "included": false,
+      "source_sha256": "c87ec37347c939bf324898028dd2f85fbe6e774350662562717972f62e15d7cd",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "update_array",
+      "included": false,
+      "source_sha256": "d0e1ab20b4554bacb980b4ffa1abd66a19f02c8d129940738f25c6edce950788",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    },
+    {
+      "program": "update_map",
+      "included": false,
+      "source_sha256": "9c827d93f973f811810b021d7b7bbf602f3254bccfc47d7e6a0c290a3c53ffe3",
+      "reason": "Excluded by signature: heap, collection, string, generic or higher-order argument/output. Body not claimed fully read."
+    }
+  ]
+}
