@@ -1,0 +1,16 @@
+{
+  "experiment_status": "partial/unresolved",
+  "classification": "post-exposure descriptive recount",
+  "original_strict_checker": "failed: first CLI positive control timed out",
+  "cli_positive_runs_usable": 1,
+  "cli_positive_runs_total": 2,
+  "intended_failure_pairs": 3,
+  "legacy_equal_failure_pairs": 3,
+  "exit_guard_accepted_failure_pairs": 0,
+  "typed_valid_receipts": 1,
+  "typed_corrupted_receipts": 5,
+  "typed_accepted_corruptions": 0,
+  "recount": "recorded observations consistent",
+  "new_native_runs": 0,
+  "full_clover_pipeline": false
+}

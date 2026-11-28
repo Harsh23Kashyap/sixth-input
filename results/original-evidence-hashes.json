@@ -1,0 +1,50 @@
+{
+  "exposure": "Before additive diagnostic classification; original primary and secondary result files unchanged.",
+  "files": [
+    {
+      "path": "results/cases.json",
+      "bytes": 37690,
+      "sha256": "feb2da8a47013ef9c581ea58221838ebba7cbf0371cad397403ffbf2bce4d1bc"
+    },
+    {
+      "path": "results/compilation.json",
+      "bytes": 409,
+      "sha256": "048e913aa4ebd04b8948c80da9ff4c8bd469062b71f98b958b6e1e78e631cce9"
+    },
+    {
+      "path": "results/native-receipts.json",
+      "bytes": 1023835,
+      "sha256": "391e923b61e167cc6acf57cd71ededa0836572a708cec3408b11a369d9ca9e3f"
+    },
+    {
+      "path": "results/plans.json",
+      "bytes": 5012798,
+      "sha256": "f6347e26707b86e10614307a0c8d801eca8085696614b1c407c793852f2893a9"
+    },
+    {
+      "path": "results/receipt-diagnostic.json",
+      "bytes": 10962,
+      "sha256": "e3edb3d159d68bf96ef54442902df8fee17a55881d89978c7148c25f23e41b6d"
+    },
+    {
+      "path": "results/requests.json",
+      "bytes": 793950,
+      "sha256": "69583c8589f3f3b85faa5e010ae07d5ac93f724018cf6907ae7adeb1ab1f5d91"
+    },
+    {
+      "path": "results/run-lock.json",
+      "bytes": 108,
+      "sha256": "394e6bbb1cc9b67b2965b932447ab71463824beaa9d4a5077c040a360779c932"
+    },
+    {
+      "path": "results/study.json",
+      "bytes": 258269,
+      "sha256": "6428c8b90b9a093af404a8c8621b20a5387e665ef076a7bd47beec7fb920cd52"
+    },
+    {
+      "path": "results/validation.json",
+      "bytes": 303,
+      "sha256": "b098e2c75befabeaabfd7714306eb0455336cf4c2c0de8a589e70644ff674528"
+    }
+  ]
+}

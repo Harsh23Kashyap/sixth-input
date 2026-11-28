@@ -1,0 +1,11 @@
+{
+  "programs": 17,
+  "families": 12,
+  "cases": 136,
+  "policy_plans": 1088,
+  "native_receipts": 2699,
+  "oracle_witnesses": 102,
+  "bootstrap_draws": 1000,
+  "result": "pass",
+  "scope": "Independent scalar/native/search-receipt and aggregate recount; no wall-clock rerun or full Clover pipeline."
+}

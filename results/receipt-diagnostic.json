@@ -1,0 +1,243 @@
+{
+  "source_parser_sha256": "16b2581d9ed3d51c46ecdaeeeb35833e06260a07fcb02f0230621d73656a4190",
+  "parser_origin": "Pinned MIT Clover extract_exe_result, isolated unchanged; no model pipeline imported.",
+  "compiler_wrapper_boundary": "Modern Dafny4.11 Python target; source helper's stdout-bytes string and exception-string parser inputs are retained; timeout is12s instead of20s; not historical full-pipeline replay.",
+  "process_pairs": [
+    {
+      "fixture": "success",
+      "first": {
+        "status": "timeout",
+        "exit_code": -9,
+        "stdout": "\nDafny program verifier did not attempt verification\n",
+        "stderr": "",
+        "parser_input": "Command '['$PROJECT/tools/local/dafny-4.11.0/dafny/dafny', 'run', '--target', 'py', '--no-verify', '$PROJECT/analysis/local/receipt-diagnostic/success.dfy']' timed out after 12 seconds",
+        "legacy_parsed": "Uncompiled",
+        "elapsed_ms": 12107.97125,
+        "fixture": "success",
+        "source_sha256": "19868ee9b20d5694ebcaae255d3003197761d1f80e2bf78d4d8d32670379fce6"
+      },
+      "second": {
+        "status": "completed",
+        "exit_code": 0,
+        "stdout": "\nDafny program verifier did not attempt verification\n42\n",
+        "stderr": "",
+        "parser_input": "b'\\nDafny program verifier did not attempt verification\\n42\\n'",
+        "legacy_parsed": "\\n42\\n",
+        "elapsed_ms": 7380.863959
+      },
+      "legacy_equal": false,
+      "exit_guard_accepts": false,
+      "expected_usable": true
+    },
+    {
+      "fixture": "compile_error",
+      "first": {
+        "status": "completed",
+        "exit_code": 2,
+        "stdout": "analysis/local/receipt-diagnostic/compile_error.dfy(1,13): Error: closeparen expected\n  |\n1 | method Main( { broken }\n  |              ^\n\nanalysis/local/receipt-diagnostic/compile_error.dfy(1,15): Error: missing semicolon at end of statement\n  |\n1 | method Main( { broken }\n  |                ^^^^^^\n\n2 parse errors detected in compile_error.dfy\n",
+        "stderr": "",
+        "parser_input": "b'analysis/local/receipt-diagnostic/compile_error.dfy(1,13): Error: closeparen expected\\n  |\\n1 | method Main( { broken }\\n  |              ^\\n\\nanalysis/local/receipt-diagnostic/compile_error.dfy(1,15): Error: missing semicolon at end of statement\\n  |\\n1 | method Main( { broken }\\n  |                ^^^^^^\\n\\n2 parse errors detected in compile_error.dfy\\n'",
+        "legacy_parsed": "Uncompiled",
+        "elapsed_ms": 7011.155709,
+        "fixture": "compile_error",
+        "source_sha256": "83789b8a311fcb78f3f0aaafbd50393552e831f4b6c8def5057da3aae504323e"
+      },
+      "second": {
+        "status": "completed",
+        "exit_code": 2,
+        "stdout": "analysis/local/receipt-diagnostic/compile_error.dfy(1,13): Error: closeparen expected\n  |\n1 | method Main( { broken }\n  |              ^\n\nanalysis/local/receipt-diagnostic/compile_error.dfy(1,15): Error: missing semicolon at end of statement\n  |\n1 | method Main( { broken }\n  |                ^^^^^^\n\n2 parse errors detected in compile_error.dfy\n",
+        "stderr": "",
+        "parser_input": "b'analysis/local/receipt-diagnostic/compile_error.dfy(1,13): Error: closeparen expected\\n  |\\n1 | method Main( { broken }\\n  |              ^\\n\\nanalysis/local/receipt-diagnostic/compile_error.dfy(1,15): Error: missing semicolon at end of statement\\n  |\\n1 | method Main( { broken }\\n  |                ^^^^^^\\n\\n2 parse errors detected in compile_error.dfy\\n'",
+        "legacy_parsed": "Uncompiled",
+        "elapsed_ms": 3379.304709
+      },
+      "legacy_equal": true,
+      "exit_guard_accepts": false,
+      "expected_usable": false
+    },
+    {
+      "fixture": "runtime_error",
+      "first": {
+        "status": "completed",
+        "exit_code": 3,
+        "stdout": "\nDafny program verifier did not attempt verification\n",
+        "stderr": "Traceback (most recent call last):\n  File \"$PROJECT/analysis/local/receipt-diagnostic/runtime_error-py/__main__.py\", line 12, in <module>\n    module_.default__.Main(dafnyArgs)\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"$PROJECT/analysis/local/receipt-diagnostic/runtime_error-py/module_.py\", line 20, in Main\n    _dafny.print(_dafny.string_of(_dafny.euclidian_division(1, d_0_zero_)))\n                                  ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"$PROJECT/analysis/local/receipt-diagnostic/runtime_error-py/_dafny/__init__.py\", line 526, in euclidian_division\n    return a // b\n           ~~^^~~\nZeroDivisionError: division by zero\n",
+        "parser_input": "b'\\nDafny program verifier did not attempt verification\\n'",
+        "legacy_parsed": "\\n",
+        "elapsed_ms": 8579.498,
+        "fixture": "runtime_error",
+        "source_sha256": "663769ab668f52f3881908385e6f1d9a1196bbef59c1e2ef0b788bd28df9d77b"
+      },
+      "second": {
+        "status": "completed",
+        "exit_code": 3,
+        "stdout": "\nDafny program verifier did not attempt verification\n",
+        "stderr": "Traceback (most recent call last):\n  File \"$PROJECT/analysis/local/receipt-diagnostic/runtime_error-py/__main__.py\", line 12, in <module>\n    module_.default__.Main(dafnyArgs)\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"$PROJECT/analysis/local/receipt-diagnostic/runtime_error-py/module_.py\", line 20, in Main\n    _dafny.print(_dafny.string_of(_dafny.euclidian_division(1, d_0_zero_)))\n                                  ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"$PROJECT/analysis/local/receipt-diagnostic/runtime_error-py/_dafny/__init__.py\", line 526, in euclidian_division\n    return a // b\n           ~~^^~~\nZeroDivisionError: division by zero\n",
+        "parser_input": "b'\\nDafny program verifier did not attempt verification\\n'",
+        "legacy_parsed": "\\n",
+        "elapsed_ms": 5189.954792
+      },
+      "legacy_equal": true,
+      "exit_guard_accepts": false,
+      "expected_usable": false
+    },
+    {
+      "fixture": "timeout",
+      "first": {
+        "status": "timeout",
+        "exit_code": -9,
+        "stdout": "\nDafny program verifier did not attempt verification\n",
+        "stderr": "",
+        "parser_input": "Command '['$PROJECT/tools/local/dafny-4.11.0/dafny/dafny', 'run', '--target', 'py', '--no-verify', '$PROJECT/analysis/local/receipt-diagnostic/timeout.dfy']' timed out after 12 seconds",
+        "legacy_parsed": "Uncompiled",
+        "elapsed_ms": 12268.926125,
+        "fixture": "timeout",
+        "source_sha256": "57d95767ed0141998045a27718b6e26238266d01c8543d622f0619efc910cf73"
+      },
+      "second": {
+        "status": "timeout",
+        "exit_code": -9,
+        "stdout": "\nDafny program verifier did not attempt verification\n",
+        "stderr": "",
+        "parser_input": "Command '['$PROJECT/tools/local/dafny-4.11.0/dafny/dafny', 'run', '--target', 'py', '--no-verify', '$PROJECT/analysis/local/receipt-diagnostic/timeout.dfy']' timed out after 12 seconds",
+        "legacy_parsed": "Uncompiled",
+        "elapsed_ms": 12042.402875
+      },
+      "legacy_equal": true,
+      "exit_guard_accepts": false,
+      "expected_usable": false
+    }
+  ],
+  "typed_request": {
+    "method": "Ref_receipt",
+    "args": [
+      41
+    ],
+    "types": [
+      "int"
+    ],
+    "source_digest": "authored-receipt-fixture",
+    "id": "f2341743b2d61d1b38ce756afbebdc9939210446e51dd6c24f1e47635524f81e"
+  },
+  "typed_module_sha256": "d978485b556444a2c7ebf4daa22231869da21e148b65bad13182ebd54940aad5",
+  "typed_faults": [
+    {
+      "fixture": "valid",
+      "receipt": {
+        "id": "f2341743b2d61d1b38ce756afbebdc9939210446e51dd6c24f1e47635524f81e",
+        "method": "Ref_receipt",
+        "args": [
+          41
+        ],
+        "source_digest": "authored-receipt-fixture",
+        "module_sha256": "d978485b556444a2c7ebf4daa22231869da21e148b65bad13182ebd54940aad5",
+        "compiled_method": "Ref__receipt",
+        "outputs": [
+          42
+        ],
+        "status": "success",
+        "elapsed_ns": 9125
+      },
+      "typed_guard_accepts": true,
+      "expected_usable": true
+    },
+    {
+      "fixture": "stale_id",
+      "receipt": {
+        "id": "stale",
+        "method": "Ref_receipt",
+        "args": [
+          41
+        ],
+        "source_digest": "authored-receipt-fixture",
+        "module_sha256": "d978485b556444a2c7ebf4daa22231869da21e148b65bad13182ebd54940aad5",
+        "compiled_method": "Ref__receipt",
+        "outputs": [
+          42
+        ],
+        "status": "success",
+        "elapsed_ns": 9125
+      },
+      "typed_guard_accepts": false,
+      "expected_usable": false
+    },
+    {
+      "fixture": "wrong_arguments",
+      "receipt": {
+        "id": "f2341743b2d61d1b38ce756afbebdc9939210446e51dd6c24f1e47635524f81e",
+        "method": "Ref_receipt",
+        "args": [
+          40
+        ],
+        "source_digest": "authored-receipt-fixture",
+        "module_sha256": "d978485b556444a2c7ebf4daa22231869da21e148b65bad13182ebd54940aad5",
+        "compiled_method": "Ref__receipt",
+        "outputs": [
+          42
+        ],
+        "status": "success",
+        "elapsed_ns": 9125
+      },
+      "typed_guard_accepts": false,
+      "expected_usable": false
+    },
+    {
+      "fixture": "wrong_module",
+      "receipt": {
+        "id": "f2341743b2d61d1b38ce756afbebdc9939210446e51dd6c24f1e47635524f81e",
+        "method": "Ref_receipt",
+        "args": [
+          41
+        ],
+        "source_digest": "authored-receipt-fixture",
+        "module_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "compiled_method": "Ref__receipt",
+        "outputs": [
+          42
+        ],
+        "status": "success",
+        "elapsed_ns": 9125
+      },
+      "typed_guard_accepts": false,
+      "expected_usable": false
+    },
+    {
+      "fixture": "truncated",
+      "receipt": {
+        "id": "f2341743b2d61d1b38ce756afbebdc9939210446e51dd6c24f1e47635524f81e",
+        "method": "Ref_receipt",
+        "args": [
+          41
+        ],
+        "source_digest": "authored-receipt-fixture",
+        "module_sha256": "d978485b556444a2c7ebf4daa22231869da21e148b65bad13182ebd54940aad5",
+        "compiled_method": "Ref__receipt",
+        "outputs": [],
+        "status": "success",
+        "elapsed_ns": 9125
+      },
+      "typed_guard_accepts": false,
+      "expected_usable": false
+    },
+    {
+      "fixture": "wrong_type",
+      "receipt": {
+        "id": "f2341743b2d61d1b38ce756afbebdc9939210446e51dd6c24f1e47635524f81e",
+        "method": "Ref_receipt",
+        "args": [
+          41
+        ],
+        "source_digest": "authored-receipt-fixture",
+        "module_sha256": "d978485b556444a2c7ebf4daa22231869da21e148b65bad13182ebd54940aad5",
+        "compiled_method": "Ref__receipt",
+        "outputs": [
+          true
+        ],
+        "status": "success",
+        "elapsed_ns": 9125
+      },
+      "typed_guard_accepts": false,
+      "expected_usable": false
+    }
+  ]
+}
