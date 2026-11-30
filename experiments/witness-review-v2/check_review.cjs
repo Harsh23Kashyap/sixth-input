@@ -1,0 +1,7 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const source=fs.readFileSync('ui-src/review.js','utf8').replace("document.addEventListener('ui-content-restored',mount);load();","document.addEventListener('ui-content-restored',mount);globalThis.reviewTest={classify,warning,filtered};");
+const sandbox={document:{addEventListener(){}},console};vm.runInNewContext(source,sandbox);const api=sandbox.reviewTest,d=JSON.parse(fs.readFileSync('site-v2/evidence.json'));
+assert.equal(api.filtered(d,'cvc5','all','new').length,68);assert.equal(api.filtered(d,'random','all','new').length,58);assert.equal(api.filtered(d,'original','all','new').length,0);assert.equal(api.filtered(d,'cvc5','all','no-difference').length,34);assert.equal(api.filtered(d,'cvc5','all','all').length,136);assert.equal(api.filtered(d,'cvc5','abs','new').length,4);
+const partial=d.cases.find(c=>c.id==='triple2--coupled');assert.equal(api.warning(partial,'cvc5'),true);assert.equal(api.classify(partial,'cvc5'),'new');assert.equal(partial.methods.cvc5.extra.length,2);
+const one=d.cases.find(c=>c.id==='abs--singleton');assert.equal(one.original.every(r=>!r.different),true);assert.deepEqual(one.methods.cvc5.extra[0].args,[37]);assert.deepEqual(one.methods.cvc5.extra[0].reference,[37]);assert.deepEqual(one.methods.cvc5.extra[0].candidate,[38]);
+console.log('Pass: cvc5/random/weak queues, no-difference state, family filter, valid witness plus later timeout, actual37 paired outputs.');
