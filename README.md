@@ -18,7 +18,7 @@ The separate CLI diagnostic remains **partial/unresolved**: the first positive-s
 - An independent recount of 1,088 policy plans and all 1,000 paired bootstrap draws.
 - A static workbench with saved input/output replay, visible guards, source inspection, finite input-domain maps, a separate live authored JavaScript exercise, and recorded receipt faults.
 
-Built by Harsh Kashyap with Codex assistance. Independent work; no affiliation or endorsement by the paper's authors.
+Built by Harsh Kashyap. Independent work; no affiliation or endorsement by the paper's authors.
 
 ## Audit the saved evidence
 
