@@ -24,6 +24,9 @@ Built by Harsh Kashyap. Independent work; no affiliation or endorsement by the p
 
 A normal clone retains the prospective Git objects. A shallow clone needs the earlier history before the freeze check can verify those objects.
 
+
+For the commands below, first use the isolated research checkout described in the [reproduction guide](presentation/REPRODUCING.md). This branch also contains maintained website and publishing changes.
+
 ```sh
 python3.11 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
